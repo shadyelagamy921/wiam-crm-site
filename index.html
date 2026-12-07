@@ -100,8 +100,8 @@ p{margin:0}
   border-bottom:1px solid transparent;
 }
 .nav.stuck{
-  background:rgba(3,23,20,.82);backdrop-filter:blur(14px) saturate(1.2);
-  -webkit-backdrop-filter:blur(14px) saturate(1.2);
+  background:rgba(3,23,20,.97);backdrop-filter:blur(18px) saturate(1.2);
+  -webkit-backdrop-filter:blur(18px) saturate(1.2);
   padding-block:clamp(9px,1.1vw,13px);
   border-bottom-color:rgba(241,234,218,.1);
 }
@@ -110,7 +110,7 @@ p{margin:0}
 .nav-links{display:flex;align-items:center;gap:clamp(18px,2.4vw,34px);font-size:clamp(13px,.95vw,15px);font-weight:400;color:var(--txt-d-2)}
 .nav-links a{transition:color .2s var(--ease)}
 .nav-links a:hover{color:var(--txt-d)}
-.nav .btn{padding:.8em 1.25em;font-size:clamp(13px,.95vw,15px)}
+.nav .btn{flex:none;padding:.8em 1.25em;font-size:clamp(13px,.95vw,15px)}
 @media (max-width:860px){.nav-links{display:none}}
 
 /* ---------- hero ---------- */
@@ -423,6 +423,16 @@ html{scroll-behavior:smooth}
   .hero-shot{transform:rotateX(27deg)!important}
 }
 
+@media (max-width:860px){
+  .nav.stuck{background:#031714;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .nav{padding-inline:16px}
+  .nav .btn{padding:.75em 1.1em}
+}
+
+.only-nav .hero,.only-nav .problem,.only-nav .showcase,.only-nav .features,
+.only-nav .why,.only-nav .faq,.only-nav .cta,.only-nav .foot{display:none}
+.only-nav .mq{margin-top:30px}
+
 </style>
 </head>
 <body>
@@ -665,11 +675,13 @@ html{scroll-behavior:smooth}
   var still=qs.get('still')==='1';
   if(still) document.documentElement.classList.add('still');
   if(qs.get('only')==='stage') document.documentElement.classList.add('only-stage');
+  if(qs.get('only')==='nav'){ document.documentElement.classList.add('only-nav','cap'); document.getElementById('nav').classList.add('stuck'); }
   if(still || qs.get('only')) document.documentElement.classList.add('cap');
 
   /* ---------- nav ---------- */
   var nav=document.getElementById('nav');
-  function navState(){ if(window.scrollY>40) nav.classList.add('stuck'); else nav.classList.remove('stuck'); }
+  var forceNav=qs.get('only')==='nav';
+  function navState(){ if(forceNav||window.scrollY>40) nav.classList.add('stuck'); else nav.classList.remove('stuck'); }
   navState();
 
   /* ---------- reveal ---------- */
